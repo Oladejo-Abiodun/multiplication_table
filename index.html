@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+  </head>
+
+  <div class="container mx-auto px-4">
+    <p class="text-center text-xl mt-4">Multiplication Table</p>
+    <input
+      type="number"
+      class="mt-4 w-full text-white py-2 rounded-lg transition bg-gray-500 text-xl text-center"
+      id="numberInput"
+    />
+    <button
+      onclick="generateTable()"
+      class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+    >
+      Generate Table
+    </button>
+
+    <div class="overflow-x-auto p-4">
+      <table
+        class="w-full border border-gray-300 rounded-lg overflow-hidden hidden"
+        id="table"
+      >
+        <thead class="bg-gray-200">
+          <tr>
+            <th class="px-2 py-2 text-left">Expression</th>
+            <th class="px-2 py-2 text-left">Result</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <body>
+    <script>
+      function generateTable() {
+        const number = document.getElementById("numberInput").value;
+        const tableBody = document.getElementById("tableBody");
+        const table = document.getElementById("table");
+
+        tableBody.innerHTML = "";
+
+        if (number === "") {
+          alert("Please enter a number");
+          return;
+        }
+
+        table.classList.remove("hidden");
+
+        for (let i = 1; i <= 12; i++) {
+          tableBody.innerHTML += `
+          <tr class="hover:bg-gray-50 ">
+            <td class="border px-4 py-2">${number} x ${i}</td>
+            <td class="border px-4 px-2">${number * i}</td>
+          </tr>
+        `;
+        }
+      }
+    </script>
+  </body>
+</html>
